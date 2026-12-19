@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surender Singh — Quotation Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Merriweather:wght@400;700;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        /* =====================================================================
+           BASE QUOTATION OUTPUT STRUCTURE
+           ===================================================================== */
+        #quotationOutputCard {
+            display: flex;
+            flex-direction: column;
+            transition: all 0.28s ease;
+            position: relative;
+        }
+
+        #quotationOutputCard .q-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        #quotationOutputCard .q-body-wrap {
+            flex: 1 0 auto;
+        }
+
+        #quotationOutputCard .q-doc-footer {
+            margin-top: auto;
+        }
+
+        /* =====================================================================
+           THEME 1: MODERN INDIGO
+           Shape: Rounded Card (16px) | Size: Standard Balanced | Font: Inter
+           Format: Clean 2-Column Split Header, Solid Table Header, Soft Grid
+           ===================================================================== */
+        .theme-modern-indigo {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.12);
+            color: #1e293b;
+        }
+        .theme-modern-indigo .q-header {
+            padding: 1.5rem 1.75rem;
+            border-bottom: 2px solid #eef2ff;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        }
+        .theme-modern-indigo .q-doc-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            margin-bottom: 0.4rem;
+        }
+        .theme-modern-indigo .q-company {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .theme-modern-indigo .q-meta-block {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        .theme-modern-indigo .q-table thead tr {
+            background-color: #4f46e5;
+            color: #ffffff;
+        }
+        .theme-modern-indigo .q-table th {
+            padding: 0.75rem 0.85rem;
+            font-size: 0.75rem;
+            border: 1px solid #4338ca;
+        }
+        .theme-modern-indigo .q-table td {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.875rem;
+            border: 1px solid #e2e8f0;
+        }
+        .theme-modern-indigo .q-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .theme-modern-indigo .q-grand-total {
+            background-color: #eef2ff;
+            color: #312e81;
+            font-size: 1rem;
+        }
+        .theme-modern-indigo .q-badge {
+            background-color: #e0e7ff;
+            color: #3730a3;
+        }
+        .theme-modern-indigo .q-accent-btn {
+            background-color: #4f46e5;
+            color: #ffffff;
+        }
+        .theme-modern-indigo .q-doc-footer {
+            padding: 1.25rem 1.75rem;
+            border-top: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+
+        /* =====================================================================
+           THEME 2: CLASSIC EXECUTIVE
+           Shape: Rectangular Formal Double-Border (4px) | Size: Generous Luxury
+           Font: Playfair Display + Lora | Format: Centered Certificate Letterhead
+           ===================================================================== */
+        .theme-classic-executive {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 15px;
+            background-color: #fffdf8;
+            border: 5px double #1e3a5f;
+            border-radius: 0.2rem;
+            box-shadow: 0 14px 32px -10px rgba(30, 58, 95, 0.2);
+            color: #1e293b;
+        }
+        .theme-classic-executive .q-header {
+            padding: 2rem 2.25rem 1.5rem;
+            border-bottom: 2px solid #b45309;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
+            background-color: #faf6ee;
+        }
+        .theme-classic-executive .q-header-left {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .theme-classic-executive .q-doc-tag {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #92400e;
+            border-top: 1px solid #b45309;
+            border-bottom: 1px solid #b45309;
+            padding: 0.2rem 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .theme-classic-executive .q-company {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a5f;
+            letter-spacing: 0.02em;
+        }
+        .theme-classic-executive .q-meta-block {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+            border-top: 1px solid #d6cbb5;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+        .theme-classic-executive .q-table-pad {
+            padding: 1.25rem 1.75rem;
+        }
+        .theme-classic-executive .q-table thead tr {
+            background-color: #1e3a5f;
+            color: #fde68a;
+        }
+        .theme-classic-executive .q-table th {
+            padding: 0.9rem 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            border: 1px solid #1e3a5f;
+        }
+        .theme-classic-executive .q-table td {
+            padding: 0.8rem 1rem;
+            font-size: 0.94rem;
+            border: 1px solid #cbd5e1;
+        }
+        .theme-classic-executive .q-table tbody tr:nth-child(even) {
+            background-color: #f8f4ea;
+        }
+        .theme-classic-executive .q-grand-total {
+            background-color: #1e3a5f;
+            color: #fde68a;
+            font-size: 1.08rem;
+        }
+        .theme-classic-executive .q-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .theme-classic-executive .q-accent-btn {
+            background-color: #1e3a5f;
+            color: #fde68a;
+        }
+        .theme-classic-executive .q-doc-footer {
+            padding: 1.75rem 2.25rem;
+            border-top: 2px double #1e3a5f;
+            background-color: #faf6ee;
+        }
+
+        /* =====================================================================
+           THEME 3: MINIMAL MONO (TECHNICAL SPEC SHEET)
+           Shape: Sharp 0px Corners + Hard Offset Shadow | Size: Compact Dense
+           Font: JetBrains Mono | Format: Brutalist Spec Grid with Boxed Meta
+           ===================================================================== */
+        .theme-minimal-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            background-color: #ffffff;
+            border: 2px solid #09090b;
+            border-radius: 0px;
+            box-shadow: 7px 7px 0px #09090b;
+            color: #09090b;
+        }
+        .theme-minimal-mono .q-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 2px solid #09090b;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: stretch;
+            gap: 0.75rem;
+            background-color: #f4f4f5;
+        }
+        .theme-minimal-mono .q-doc-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            background: #09090b;
+            color: #ffffff;
+            padding: 0.15rem 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+        .theme-minimal-mono .q-company {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #09090b;
+        }
+        .theme-minimal-mono .q-meta-block {
+            border: 1.5px solid #09090b;
+            background: #ffffff;
+            padding: 0.5rem 0.85rem;
+            text-align: left;
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+        .theme-minimal-mono .q-table thead tr {
+            background-color: #09090b;
+            color: #ffffff;
+        }
+        .theme-minimal-mono .q-table th {
+            padding: 0.5rem 0.6rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            border: 1px solid #09090b;
+        }
+        .theme-minimal-mono .q-table td {
+            padding: 0.45rem 0.6rem;
+            font-size: 0.78rem;
+            border: 1px solid #09090b;
+        }
+        .theme-minimal-mono .q-table tbody tr:nth-child(even) {
+            background-color: #f4f4f5;
+        }
+        .theme-minimal-mono .q-grand-total {
+            background-color: #e4e4e7;
+            color: #09090b;
+            border-top: 2px solid #09090b;
+            font-size: 0.9rem;
+        }
+        .theme-minimal-mono .q-badge {
+            background-color: #09090b;
+            color: #ffffff;
+            border-radius: 0px !important;
+        }
+        .theme-minimal-mono .q-accent-btn {
+            background-color: #09090b;
+            color: #ffffff;
+            border-radius: 0px !important;
+        }
+        .theme-minimal-mono .q-doc-footer {
+            padding: 0.9rem 1.25rem;
+            border-top: 2px solid #09090b;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+        }
+
+        /* =====================================================================
+           THEME 4: BOLD EMERALD (HERO BANNER PROPOSAL)
+           Shape: Extra-Rounded Pill (28px) | Size: Large Airy Presentation
+           Font: Plus Jakarta Sans | Format: Full-Bleed Dark Hero + Clean Rows
+           ===================================================================== */
+        .theme-bold-emerald {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            background-color: #ffffff;
+            border: 2px solid #a7f3d0;
+            border-radius: 1.75rem;
+            box-shadow: 0 18px 36px -12px rgba(4, 120, 87, 0.2);
+            color: #064e3b;
+        }
+        .theme-bold-emerald .q-header {
+            padding: 2rem 2rem;
+            background: linear-gradient(125deg, #065f46 0%, #059669 100%);
+            color: #ecfdf5;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .theme-bold-emerald .q-doc-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.18);
+            color: #d1fae5;
+            padding: 0.25rem 0.85rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+        .theme-bold-emerald .q-company {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+        .theme-bold-emerald #outClientWrap,
+        .theme-bold-emerald #outClient {
+            color: #d1fae5 !important;
+        }
+        .theme-bold-emerald .q-meta-block {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 1rem;
+            padding: 0.85rem 1.2rem;
+            text-align: right;
+            color: #ecfdf5;
+            font-size: 0.88rem;
+        }
+        .theme-bold-emerald .q-meta-block span {
+            color: #ffffff !important;
+        }
+        .theme-bold-emerald .q-table-pad {
+            padding: 1.25rem 1.5rem;
+        }
+        .theme-bold-emerald .q-table thead tr {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .theme-bold-emerald .q-table th {
+            padding: 0.9rem 1rem;
+            font-size: 0.78rem;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            border-bottom: 2px solid #10b981;
+        }
+        .theme-bold-emerald .q-table td {
+            padding: 0.85rem 1rem;
+            font-size: 0.94rem;
+            border-left: none;
+            border-right: none;
+            border-bottom: 1px solid #d1fae5;
+        }
+        .theme-bold-emerald .q-table tbody tr:nth-child(even) {
+            background-color: #f0fdf4;
+        }
+        .theme-bold-emerald .q-grand-total {
+            background-color: #047857;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+        .theme-bold-emerald .q-badge {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .theme-bold-emerald .q-accent-btn {
+            background-color: #059669;
+            color: #ffffff;
+        }
+        .theme-bold-emerald .q-doc-footer {
+            padding: 1.5rem 2rem;
+            background-color: #ecfdf5;
+            border-top: 1px solid #a7f3d0;
+        }
+
+        /* =====================================================================
+           THEME 5: WARM CORPORATE (EDITORIAL LEDGER)
+           Shape: Left Accent Bar (10px) + Subtle Radius | Size: Editorial Crisp
+           Font: Merriweather + Source Sans 3 | Format: Dotted Ledger + Info Chips
+           ===================================================================== */
+        .theme-warm-corporate {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 15px;
+            background-color: #fffbf5;
+            border: 1px solid #f59e0b;
+            border-left: 10px solid #9a3412;
+            border-radius: 0.5rem;
+            box-shadow: 0 12px 26px -8px rgba(154, 52, 18, 0.16);
+            color: #431407;
+        }
+        .theme-warm-corporate .q-header {
+            padding: 1.6rem 1.85rem;
+            border-bottom: 2px dashed #d97706;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            background-color: #fff7ed;
+        }
+        .theme-warm-corporate .q-doc-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c2410c;
+            margin-bottom: 0.25rem;
+        }
+        .theme-warm-corporate .q-company {
+            font-family: 'Merriweather', serif;
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #7c2d12;
+            border-bottom: 3px solid #ea580c;
+            padding-bottom: 0.2rem;
+            display: inline-block;
+        }
+        .theme-warm-corporate .q-meta-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+        }
+        .theme-warm-corporate .q-meta-block p {
+            background: #ffedd5;
+            border: 1px solid #fdba74;
+            padding: 0.2rem 0.7rem;
+            border-radius: 0.35rem;
+            color: #7c2d12;
+        }
+        .theme-warm-corporate .q-table thead tr {
+            background-color: #fef3c7;
+            color: #78350f;
+        }
+        .theme-warm-corporate .q-table th {
+            padding: 0.8rem 0.9rem;
+            font-family: 'Merriweather', serif;
+            font-size: 0.74rem;
+            border-top: 2px solid #9a3412;
+            border-bottom: 2px solid #9a3412;
+            border-left: none;
+            border-right: none;
+        }
+        .theme-warm-corporate .q-table td {
+            padding: 0.7rem 0.9rem;
+            font-size: 0.95rem;
+            border-left: none;
+            border-right: none;
+            border-bottom: 1px dashed #fdba74;
+        }
+        .theme-warm-corporate .q-table tbody tr:nth-child(even) {
+            background-color: #fff7ed;
+        }
+        .theme-warm-corporate .q-grand-total {
+            background-color: #fde68a;
+            color: #451a03;
+            border-top: 2px solid #9a3412;
+            border-bottom: 2px solid #9a3412;
+            font-size: 1.08rem;
+        }
+        .theme-warm-corporate .q-badge {
+            background-color: #ffedd5;
+            color: #9a3412;
+        }
+        .theme-warm-corporate .q-accent-btn {
+            background-color: #9a3412;
+            color: #fff7ed;
+        }
+        .theme-warm-corporate .q-doc-footer {
+            padding: 1.35rem 1.85rem;
+            border-top: 2px dashed #d97706;
+            background-color: #fff7ed;
+        }
+
+        /* Responsive header adjustments on narrow screens */
+        @media (max-width: 640px) {
+            .theme-modern-indigo .q-header,
+            .theme-bold-emerald .q-header,
+            .theme-warm-corporate .q-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .theme-minimal-mono .q-header {
+                grid-template-columns: 1fr;
+            }
+            .theme-modern-indigo .q-meta-block,
+            .theme-bold-emerald .q-meta-block,
+            .theme-warm-corporate .q-meta-block {
+                text-align: left;
+                align-items: flex-start;
+                width: 100%;
+            }
+        }
+
+        /* =====================================================================
+           FULL-PAGE A4 PRINT STYLING
+           ===================================================================== */
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
+        @media print {
+            html, body {
+                width: 100% !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print,
+            .print-hidden-row,
+            .print-header-hidden {
+                display: none !important;
+            }
+
+            #appShell {
+                max-width: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Stretch quotation output to fill full A4 page cleanly */
+            #quotationOutputCard {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 279mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                display: flex !important;
+                flex-direction: column !important;
+                box-sizing: border-box !important;
+                overflow: visible !important;
+            }
+
+            #quotationOutputCard .q-body-wrap {
+                flex: 1 0 auto !important;
+            }
+
+            #quotationOutputCard .q-table-scroll {
+                overflow: visible !important;
+            }
+
+            #quotationOutputCard .q-table {
+                width: 100% !important;
+                table-layout: auto !important;
+            }
+
+            #quotationOutputCard .q-table thead {
+                display: table-header-group;
+            }
+
+            #quotationOutputCard .q-table tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            #quotationOutputCard .q-doc-footer {
+                margin-top: auto !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            input.print-clean-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-16">
+
+    <!-- Top Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden no-print">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMsg">Copied!</span>
+        </div>
+    </div>
+
+    <div id="appShell" class="max-w-6xl mx-auto px-3 sm:px-6 pt-5 sm:pt-8 space-y-5">
+
+        <!-- App Title Bar -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Quotation Generator</h1>
+                <p class="text-xs sm:text-sm text-slate-500">Toggle columns & totals, switch between 5 distinct A4 themes, copy clean tables, and print full-page A4.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    Full A4 Print / PDF
+                </button>
+                <button id="btnClearAll" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                    Clear All
+                </button>
+            </div>
+        </header>
+
+        <!-- Quotation Details & Optional Banner/GSTIN -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 no-print">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Quotation Details</h2>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <label class="inline-flex items-center gap-1.5 font-medium text-slate-700 cursor-pointer select-none bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg">
+                        <input type="checkbox" id="togglePrintHeader" class="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500">
+                        <span>Include Header in Print</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 font-semibold text-blue-700 cursor-pointer select-none bg-blue-50 border border-blue-200 px-2.5 py-1.5 rounded-lg">
+                        <input type="checkbox" id="toggleLetterhead" class="w-3.5 h-3.5 rounded text-blue-600 focus:ring-blue-500">
+                        <span>Show Letterhead</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 font-semibold text-white bg-blue-700 hover:bg-blue-800 px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                        <span>Upload Banner</span>
+                        <input type="file" id="letterheadFileInput" accept="image/*" class="hidden">
+                    </label>
+                    <button type="button" id="btnRemoveBanner" class="hidden inline-flex items-center gap-1 font-semibold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg transition">
+                        Remove Banner
+                    </button>
+                    <label class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 cursor-pointer select-none bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-lg">
+                        <input type="checkbox" id="toggleGstin" class="w-3.5 h-3.5 rounded text-emerald-600 focus:ring-emerald-500">
+                        <span>Show GSTIN</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Company Name</label>
+                    <input id="metaCompany" type="text" placeholder="e.g. Surender Singh" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Client Name</label>
+                    <input id="metaClient" type="text" placeholder="Client / Party name" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Quote No.</label>
+                    <input id="metaQuoteNo" type="text" placeholder="e.g. Q-001" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                    <input id="metaDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Currency</label>
+                    <select id="metaCurrency" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-white">
+                        <option value="INR">INR (₹)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="AED">AED (د.إ)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Quotation Item Form -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="formHeading" class="text-sm font-bold text-slate-800 uppercase tracking-wider">Add Quotation Item</h2>
+                <button id="btnCancelEdit" type="button" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800 underline">Cancel Edit</button>
+            </div>
+            <form id="itemForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-5">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Description *</label>
+                    <input id="inputDesc" type="text" required placeholder="e.g. Interior Wall Painting" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">SIZE</label>
+                    <input id="inputSize" type="text" placeholder="e.g. 10x12 ft" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity *</label>
+                    <input id="inputQty" type="number" step="any" min="0" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 tabular-nums">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Rate per piece *</label>
+                    <input id="inputRate" type="number" step="any" min="0" required placeholder="0.00" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 tabular-nums">
+                </div>
+                <div class="sm:col-span-1">
+                    <button id="btnSubmitItem" type="submit" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm flex items-center justify-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span class="sm:hidden">Add Item</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Column & Totals Visibility Controls -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 no-print">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Visible Columns & Totals (Preview, Print & Copy)</h2>
+                <button id="btnResetVisibility" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">Show All</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-slate-500 uppercase tracking-wider mr-1">Columns:</span>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="sr" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>S.r</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="desc" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Description</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="size" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>SIZE</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="qty" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Quantity</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="rate" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Rate per piece</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="amount" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Amount</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" data-vis-col="action" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Action</span>
+                </label>
+
+                <span class="hidden sm:inline-block h-4 w-px bg-slate-300 mx-1"></span>
+                <span class="font-bold text-slate-500 uppercase tracking-wider mr-1">Totals:</span>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 cursor-pointer select-none font-semibold text-indigo-800">
+                    <input type="checkbox" id="toggleSubtotal" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Subtotal</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 cursor-pointer select-none font-semibold text-indigo-800">
+                    <input type="checkbox" id="toggleGrandTotal" class="w-3.5 h-3.5 rounded text-indigo-600">
+                    <span>Grand Total</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- 5 Distinct Design Themes Selector -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">5 Distinct Themes (Each Changes Shape, Size, Layout Format & Font)</span>
+                <span id="activeThemeLabel" class="text-xs font-semibold text-indigo-600">Modern Indigo — Rounded Split Card</span>
+            </div>
+            <div id="themeButtons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+                <button type="button" data-theme="modern-indigo" class="theme-btn px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center gap-2.5 border-indigo-600 bg-indigo-50 text-indigo-900">
+                    <span class="w-4 h-4 rounded-lg bg-indigo-600 shrink-0"></span>
+                    <div class="leading-tight">
+                        <div class="text-xs font-bold">1. Modern Indigo</div>
+                        <div class="text-[10px] opacity-75">Rounded • Split • Inter</div>
+                    </div>
+                </button>
+                <button type="button" data-theme="classic-executive" class="theme-btn px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center gap-2.5 border-slate-200 bg-white text-slate-700 hover:border-amber-500">
+                    <span class="w-4 h-4 rounded-none bg-[#1e3a5f] ring-2 ring-amber-400 shrink-0"></span>
+                    <div class="leading-tight">
+                        <div class="text-xs font-bold">2. Classic Executive</div>
+                        <div class="text-[10px] opacity-75">Double-Frame • Centered • Serif</div>
+                    </div>
+                </button>
+                <button type="button" data-theme="minimal-mono" class="theme-btn px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center gap-2.5 border-slate-200 bg-white text-slate-700 hover:border-black font-mono">
+                    <span class="w-4 h-4 rounded-none bg-zinc-900 shrink-0"></span>
+                    <div class="leading-tight">
+                        <div class="text-xs font-bold">3. Minimal Mono</div>
+                        <div class="text-[10px] opacity-75">Sharp • Compact Grid • Mono</div>
+                    </div>
+                </button>
+                <button type="button" data-theme="bold-emerald" class="theme-btn px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center gap-2.5 border-slate-200 bg-white text-slate-700 hover:border-emerald-500">
+                    <span class="w-4 h-4 rounded-full bg-emerald-600 shrink-0"></span>
+                    <div class="leading-tight">
+                        <div class="text-xs font-bold">4. Bold Emerald</div>
+                        <div class="text-[10px] opacity-75">Pill • Hero Banner • Airy</div>
+                    </div>
+                </button>
+                <button type="button" data-theme="warm-corporate" class="theme-btn px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center gap-2.5 border-slate-200 bg-white text-slate-700 hover:border-amber-700">
+                    <span class="w-4 h-4 rounded-sm bg-amber-800 border-l-4 border-orange-500 shrink-0"></span>
+                    <div class="leading-tight">
+                        <div class="text-xs font-bold">5. Warm Corporate</div>
+                        <div class="text-[10px] opacity-75">Ledger • Accent Bar • Editorial</div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             QUOTATION OUTPUT CARD (Full-Page A4 Ready)
+             ================================================================= -->
+        <section id="quotationOutputCard" class="theme-modern-indigo overflow-hidden">
+
+            <!-- Optional Uploaded Letterhead Banner -->
+            <div id="letterheadContainer" class="hidden border-b border-slate-200 bg-white">
+                <img id="letterheadImg" src="" alt="Letterhead Banner" class="w-full h-auto block object-contain">
+            </div>
+
+            <!-- Optional GSTIN Line -->
+            <div id="gstinContainer" class="hidden px-5 py-1.5 bg-slate-50/90 border-b border-slate-200 text-right">
+                <span class="text-xs font-bold tracking-wider text-slate-800">GSTIN : 06CLYPS6433A1ZR</span>
+            </div>
+
+            <!-- Output Header (Layout adapts dynamically per Theme) -->
+            <div id="outputHeader" class="q-header">
+                <div class="q-header-left">
+                    <span class="q-doc-tag">Quotation</span>
+                    <h2 id="outCompany" class="q-company">Quotation</h2>
+                    <p id="outClientWrap" class="text-sm mt-1.5 hidden">
+                        To: <span id="outClient" class="font-bold"></span>
+                    </p>
+                </div>
+                <div class="q-meta-block space-y-0.5">
+                    <p id="outQuoteNoWrap" class="hidden">Quote No.: <span id="outQuoteNo" class="font-bold"></span></p>
+                    <p id="outDateWrap">Date: <span id="outDate" class="font-bold"></span></p>
+                </div>
+            </div>
+
+            <!-- Table Toolbar (Item Count, Tax Toggle, 18% GST Extra Note, Copy Icons) -->
+            <div class="px-4 sm:px-6 py-3 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-3 no-print bg-white/80">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="itemCountBadge" class="q-badge text-xs font-bold px-2.5 py-1 rounded-full">0 Selected</span>
+                    <div class="flex items-center gap-1.5 pl-2 border-l border-slate-200 flex-wrap">
+                        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                            <input type="checkbox" id="toggleTax" class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                            <span>GST / Tax (%)</span>
+                        </label>
+                        <input type="number" id="taxRate" min="0" max="100" step="0.1" value="18" class="w-16 px-2 py-1 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 tabular-nums">
+                        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-1 rounded-md cursor-pointer select-none">
+                            <input type="checkbox" id="toggleGstExtraNote" class="w-3.5 h-3.5 rounded border-amber-300 text-amber-600 focus:ring-amber-500">
+                            <span>18% GST Extra</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="btnCopyText" type="button" title="Copy as plain text for WhatsApp" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        Copy Text
+                    </button>
+                    <button id="btnCopyTable" type="button" title="Copy plain text & table structure without colors" class="q-accent-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-sm hover:opacity-90">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        </svg>
+                        Copy Table (No Color)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quotation Table Body -->
+            <div class="q-body-wrap q-table-pad">
+                <div class="q-table-scroll overflow-x-auto">
+                    <table class="q-table">
+                        <thead id="tableHead"></thead>
+                        <tbody id="tableBody"></tbody>
+                        <tfoot id="tableFooter"></tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Full-Page A4 Bottom Signature / Footer Area -->
+            <div class="q-doc-footer flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-xs">
+                <div class="opacity-80 space-y-1 max-w-md">
+                    <p class="font-bold uppercase tracking-wider">Terms & Conditions</p>
+                    <p>This quotation is valid for 30 days from the date of issue. Final billing will be based on actual measurement & work executed.</p>
+                </div>
+                <div class="sm:text-right pt-4 sm:pt-0">
+                    <div class="w-44 sm:ml-auto border-b border-current opacity-50 mb-1.5 h-8"></div>
+                    <p class="font-bold uppercase tracking-wider">Authorized Signatory</p>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'surender_quotation_app_v3';
+            const DEFAULT_LETTERHEAD_BANNER = 'Surender Singh Painting Services Banner (1)_2.png';
+
+            const CURRENCY_SYMBOLS = {
+                INR: '₹',
+                USD: '$',
+                EUR: '€',
+                GBP: '£',
+                AED: 'د.إ'
+            };
+
+            const THEME_LABELS = {
+                'modern-indigo': 'Modern Indigo — Rounded Split Card (Inter)',
+                'classic-executive': 'Classic Executive — Formal Centered Frame (Playfair & Lora)',
+                'minimal-mono': 'Minimal Mono — Compact Technical Spec Grid (JetBrains Mono)',
+                'bold-emerald': 'Bold Emerald — Pill Hero Banner Proposal (Plus Jakarta Sans)',
+                'warm-corporate': 'Warm Corporate — Editorial Accent Ledger (Merriweather & Source Sans)'
+            };
+
+            const DATA_COLUMNS = [
+                { key: 'sr', label: 'S.r', align: 'center', widthClass: 'w-14' },
+                { key: 'desc', label: 'Description', align: 'left', widthClass: '' },
+                { key: 'size', label: 'SIZE', align: 'center', widthClass: 'w-28' },
+                { key: 'qty', label: 'Quantity', align: 'right', widthClass: 'w-24' },
+                { key: 'rate', label: 'Rate per piece', align: 'right', widthClass: 'w-32' },
+                { key: 'amount', label: 'Amount', align: 'right', widthClass: 'w-32' }
+            ];
+
+            function todayISO() {
+                const d = new Date();
+                const offset = d.getTimezoneOffset() * 60000;
+                return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+            }
+
+            function getDefaultVisibility() {
+                return {
+                    sr: true,
+                    desc: true,
+                    size: true,
+                    qty: true,
+                    rate: true,
+                    amount: true,
+                    action: true,
+                    subtotal: true,
+                    grandTotal: true
+                };
+            }
+
+            function getDefaultState() {
+                return {
+                    meta: {
+                        company: '',
+                        client: '',
+                        quoteNo: '',
+                        date: todayISO(),
+                        currency: 'INR',
+                        taxEnabled: false,
+                        taxRate: 18,
+                        gstExtraNote: false,
+                        printHeader: true,
+                        showLetterhead: true,
+                        letterheadDataUrl: DEFAULT_LETTERHEAD_BANNER,
+                        showGstin: false,
+                        theme: 'modern-indigo',
+                        transportEnabled: false,
+                        transportNote: '',
+                        transportAmount: '',
+                        fittingEnabled: false,
+                        fittingNote: '',
+                        fittingAmount: ''
+                    },
+                    visibility: getDefaultVisibility(),
+                    items: []
+                };
+            }
+
+            let state = loadState();
+            let editingIndex = null;
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('surender_quotation_app_v2');
+                    if (!raw) return getDefaultState();
+                    const parsed = JSON.parse(raw);
+                    const def = getDefaultState();
+                    const mergedMeta = { ...def.meta, ...(parsed.meta || {}) };
+                    if (!mergedMeta.letterheadDataUrl) {
+                        mergedMeta.letterheadDataUrl = DEFAULT_LETTERHEAD_BANNER;
+                    }
+                    const mergedVis = { ...getDefaultVisibility(), ...(parsed.visibility || {}) };
+                    return {
+                        meta: mergedMeta,
+                        visibility: mergedVis,
+                        items: Array.isArray(parsed.items) ? parsed.items : []
+                    };
+                } catch (e) {
+                    return getDefaultState();
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {
+                    // Ignore storage quota issues for very large uploaded banners
+                }
+            }
+
+            function formatMoney(num) {
+                const n = Number(num) || 0;
+                return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // DOM references
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const outputCard = document.getElementById('quotationOutputCard');
+            const letterheadContainer = document.getElementById('letterheadContainer');
+            const letterheadImg = document.getElementById('letterheadImg');
+            const gstinContainer = document.getElementById('gstinContainer');
+            const outputHeader = document.getElementById('outputHeader');
+
+            const metaCompanyEl = document.getElementById('metaCompany');
+            const metaClientEl = document.getElementById('metaClient');
+            const metaQuoteNoEl = document.getElementById('metaQuoteNo');
+            const metaDateEl = document.getElementById('metaDate');
+            const metaCurrencyEl = document.getElementById('metaCurrency');
+
+            const togglePrintHeaderEl = document.getElementById('togglePrintHeader');
+            const toggleLetterheadEl = document.getElementById('toggleLetterhead');
+            const letterheadFileInput = document.getElementById('letterheadFileInput');
+            const btnRemoveBanner = document.getElementById('btnRemoveBanner');
+            const toggleGstinEl = document.getElementById('toggleGstin');
+
+            const toggleTaxEl = document.getElementById('toggleTax');
+            const taxRateEl = document.getElementById('taxRate');
+            const toggleGstExtraNoteEl = document.getElementById('toggleGstExtraNote');
+            const toggleSubtotalEl = document.getElementById('toggleSubtotal');
+            const toggleGrandTotalEl = document.getElementById('toggleGrandTotal');
+
+            const itemForm = document.getElementById('itemForm');
+            const formHeading = document.getElementById('formHeading');
+            const btnCancelEdit = document.getElementById('btnCancelEdit');
+            const inputDesc = document.getElementById('inputDesc');
+            const inputSize = document.getElementById('inputSize');
+            const inputQty = document.getElementById('inputQty');
+            const inputRate = document.getElementById('inputRate');
+
+            const tableHead = document.getElementById('tableHead');
+            const tableBody = document.getElementById('tableBody');
+            const tableFooter = document.getElementById('tableFooter');
+            const itemCountBadge = document.getElementById('itemCountBadge');
+            const activeThemeLabel = document.getElementById('activeThemeLabel');
+
+            let toastTimer;
+            function showToast(msg) {
+                toastMsg.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
+            }
+
+            function getVisibleDataCols() {
+                return DATA_COLUMNS.filter(c => state.visibility[c.key] !== false);
+            }
+
+            function applyTheme(themeKey) {
+                const key = THEME_LABELS[themeKey] ? themeKey : 'modern-indigo';
+                state.meta.theme = key;
+                Object.keys(THEME_LABELS).forEach(k => outputCard.classList.remove('theme-' + k));
+                outputCard.classList.add('theme-' + key);
+                activeThemeLabel.textContent = THEME_LABELS[key];
+
+                document.querySelectorAll('.theme-btn').forEach(btn => {
+                    const active = btn.dataset.theme === key;
+                    btn.classList.toggle('border-indigo-600', active);
+                    btn.classList.toggle('bg-indigo-50', active);
+                    btn.classList.toggle('ring-2', active);
+                    btn.classList.toggle('ring-indigo-200', active);
+                    btn.classList.toggle('border-slate-200', !active);
+                    btn.classList.toggle('bg-white', !active);
+                });
+            }
+
+            function syncVisibilityControls() {
+                document.querySelectorAll('[data-vis-col]').forEach(chk => {
+                    const key = chk.dataset.visCol;
+                    chk.checked = state.visibility[key] !== false;
+                });
+                toggleSubtotalEl.checked = state.visibility.subtotal !== false;
+                toggleGrandTotalEl.checked = state.visibility.grandTotal !== false;
+            }
+
+            function renderMeta() {
+                document.getElementById('outCompany').textContent = state.meta.company.trim() || 'Quotation';
+                const outClientWrap = document.getElementById('outClientWrap');
+                if (state.meta.client.trim()) {
+                    document.getElementById('outClient').textContent = state.meta.client.trim();
+                    outClientWrap.classList.remove('hidden');
+                } else {
+                    outClientWrap.classList.add('hidden');
+                }
+
+                const outQuoteNoWrap = document.getElementById('outQuoteNoWrap');
+                if (state.meta.quoteNo.trim()) {
+                    document.getElementById('outQuoteNo').textContent = state.meta.quoteNo.trim();
+                    outQuoteNoWrap.classList.remove('hidden');
+                } else {
+                    outQuoteNoWrap.classList.add('hidden');
+                }
+
+                document.getElementById('outDate').textContent = state.meta.date || todayISO();
+
+                // Header print visibility
+                outputHeader.classList.toggle('print-header-hidden', !state.meta.printHeader);
+
+                // Letterhead visibility
+                const bannerSrc = state.meta.letterheadDataUrl || DEFAULT_LETTERHEAD_BANNER;
+                const hasBanner = Boolean(bannerSrc);
+                btnRemoveBanner.classList.toggle('hidden', !hasBanner);
+                if (state.meta.showLetterhead && hasBanner) {
+                    letterheadImg.onerror = function () {
+                        this.onerror = null;
+                        this.src = 'https://placehold.co/1200x260/ffffff/1e3a5f?text=Surender+Singh+%E2%80%94+Painting+Job+Works';
+                    };
+                    letterheadImg.src = bannerSrc;
+                    letterheadContainer.classList.remove('hidden');
+                } else {
+                    letterheadContainer.classList.add('hidden');
+                }
+
+                // GSTIN visibility
+                gstinContainer.classList.toggle('hidden', !state.meta.showGstin);
+            }
+
+            function computeTotals() {
+                let subtotal = 0;
+                let selectedCount = 0;
+                state.items.forEach(item => {
+                    if (item.include !== false) {
+                        selectedCount++;
+                        subtotal += (Number(item.qty) || 0) * (Number(item.rate) || 0);
+                    }
+                });
+
+                const transportAmt = state.meta.transportEnabled ? (Number(state.meta.transportAmount) || 0) : 0;
+                const fittingAmt = state.meta.fittingEnabled ? (Number(state.meta.fittingAmount) || 0) : 0;
+                const taxableBase = subtotal + transportAmt + fittingAmt;
+                const taxRate = Number(state.meta.taxRate) || 0;
+                const taxAmount = state.meta.taxEnabled ? (taxableBase * taxRate) / 100 : 0;
+                const grandTotal = taxableBase + taxAmount;
+
+                return { subtotal, selectedCount, transportAmt, fittingAmt, taxRate, taxAmount, grandTotal };
+            }
+
+            function buildFooterSummaryRow({ rowClass = '', leadingCell = '<td class="no-print"></td>', labelHtml, valueHtml, showActionCol, dataColCount }) {
+                const actionTd = showActionCol ? '<td class="no-print"></td>' : '';
+                if (dataColCount === 0) {
+                    return `<tr class="${rowClass}">${leadingCell}${actionTd}</tr>`;
+                }
+                if (dataColCount === 1) {
+                    return `
+                        <tr class="${rowClass}">
+                            ${leadingCell}
+                            <td class="text-right">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span>${labelHtml}</span>
+                                    <span>${valueHtml}</span>
+                                </div>
+                            </td>
+                            ${actionTd}
+                        </tr>
+                    `;
+                }
+                return `
+                    <tr class="${rowClass}">
+                        ${leadingCell}
+                        <td colspan="${dataColCount - 1}" class="text-right">${labelHtml}</td>
+                        <td class="text-right tabular-nums">${valueHtml}</td>
+                        ${actionTd}
+                    </tr>
+                `;
+            }
+
+            function renderTable() {
+                const symbol = CURRENCY_SYMBOLS[state.meta.currency] || '₹';
+                const { subtotal, selectedCount, transportAmt, fittingAmt, taxRate, taxAmount, grandTotal } = computeTotals();
+                const visibleCols = getVisibleDataCols();
+                const dataColCount = visibleCols.length;
+                const showActionCol = state.visibility.action !== false;
+
+                itemCountBadge.textContent = `${selectedCount} Selected`;
+
+                // Build Table Head dynamically based on visible columns
+                const allSelected = state.items.length > 0 && selectedCount === state.items.length;
+                const someSelected = selectedCount > 0 && selectedCount < state.items.length;
+
+                let headHtml = '<tr>';
+                headHtml += `
+                    <th class="text-center w-10 no-print">
+                        <input type="checkbox" id="toggleSelectAll" ${allSelected ? 'checked' : ''} title="Select/Unselect all items for print & copy" class="w-4 h-4 rounded cursor-pointer">
+                    </th>
+                `;
+                visibleCols.forEach(col => {
+                    const alignClass = col.align === 'left' ? 'text-left' : col.align === 'right' ? 'text-right' : 'text-center';
+                    headHtml += `<th class="${alignClass} ${col.widthClass} font-bold uppercase tracking-wider">${col.label}</th>`;
+                });
+                if (showActionCol) {
+                    headHtml += `<th class="text-center w-20 font-bold uppercase tracking-wider no-print">Action</th>`;
+                }
+                headHtml += '</tr>';
+                tableHead.innerHTML = headHtml;
+
+                const selectAllEl = document.getElementById('toggleSelectAll');
+                if (selectAllEl) {
+                    selectAllEl.indeterminate = someSelected;
+                    selectAllEl.addEventListener('change', () => {
+                        const checked = selectAllEl.checked;
+                        state.items.forEach(item => { item.include = checked; });
+                        saveState();
+                        renderTable();
+                    });
+                }
+
+                // Build Table Body
+                if (dataColCount === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="${1 + (showActionCol ? 1 : 0)}" class="py-8 px-4 text-center text-slate-400 text-sm">
+                                All data columns are currently hidden. Enable at least one column above.
+                            </td>
+                        </tr>
+                    `;
+                } else if (state.items.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td class="no-print"></td>
+                            <td colspan="${dataColCount}" class="py-10 px-4 text-center text-slate-400 text-sm">
+                                No items added yet. Fill in the form above and click <strong>+</strong> to add your first item.
+                            </td>
+                            ${showActionCol ? '<td class="no-print"></td>' : ''}
+                        </tr>
+                    `;
+                } else {
+                    let srCounter = 1;
+                    tableBody.innerHTML = state.items.map((item, idx) => {
+                        const included = item.include !== false;
+                        const displaySr = included ? srCounter++ : '—';
+                        const amount = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+
+                        let cellsHtml = `
+                            <td class="text-center no-print">
+                                <input type="checkbox" data-action="toggle" data-index="${idx}" ${included ? 'checked' : ''} class="w-4 h-4 rounded cursor-pointer accent-indigo-600">
+                            </td>
+                        `;
+
+                        visibleCols.forEach(col => {
+                            if (col.key === 'sr') {
+                                cellsHtml += `<td class="text-center font-semibold tabular-nums">${displaySr}</td>`;
+                            } else if (col.key === 'desc') {
+                                cellsHtml += `<td class="text-left font-medium">${escapeHtml(item.desc)}</td>`;
+                            } else if (col.key === 'size') {
+                                cellsHtml += `<td class="text-center">${escapeHtml(item.size) || '-'}</td>`;
+                            } else if (col.key === 'qty') {
+                                cellsHtml += `<td class="text-right tabular-nums">${item.qty}</td>`;
+                            } else if (col.key === 'rate') {
+                                cellsHtml += `<td class="text-right tabular-nums">${symbol} ${formatMoney(item.rate)}</td>`;
+                            } else if (col.key === 'amount') {
+                                cellsHtml += `<td class="text-right font-semibold tabular-nums">${symbol} ${formatMoney(amount)}</td>`;
+                            }
+                        });
+
+                        if (showActionCol) {
+                            cellsHtml += `
+                                <td class="text-center no-print">
+                                    <div class="inline-flex items-center gap-1">
+                                        <button type="button" data-action="edit" data-index="${idx}" title="Edit item" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                            </svg>
+                                        </button>
+                                        <button type="button" data-action="delete" data-index="${idx}" title="Delete item" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            `;
+                        }
+
+                        return `<tr class="transition ${included ? '' : 'opacity-45 print-hidden-row'}">${cellsHtml}</tr>`;
+                    }).join('');
+                }
+
+                // Build Table Footer respecting Subtotal & Grand Total visibility
+                let footerHtml = '';
+
+                if (dataColCount > 0) {
+                    if (state.visibility.subtotal !== false) {
+                        footerHtml += buildFooterSummaryRow({
+                            labelHtml: '<span class="font-medium opacity-80">Subtotal</span>',
+                            valueHtml: `<span class="font-semibold">${symbol} ${formatMoney(subtotal)}</span>`,
+                            showActionCol,
+                            dataColCount
+                        });
+                    }
+
+                    // Transport Charges row
+                    footerHtml += buildFooterSummaryRow({
+                        rowClass: state.meta.transportEnabled ? '' : 'opacity-60 print-hidden-row',
+                        leadingCell: `
+                            <td class="text-center no-print">
+                                <input type="checkbox" id="chkTransport" ${state.meta.transportEnabled ? 'checked' : ''} class="w-4 h-4 rounded cursor-pointer accent-indigo-600">
+                            </td>
+                        `,
+                        labelHtml: `
+                            <div class="inline-flex flex-wrap items-center justify-end gap-2">
+                                <span class="font-semibold">Transport Charges</span>
+                                <input type="text" id="transportNoteInput" value="${escapeHtml(state.meta.transportNote)}" placeholder="Note (optional)" class="print-clean-input w-36 px-2 py-1 text-xs border border-slate-300 rounded-md text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-indigo-400">
+                            </div>
+                        `,
+                        valueHtml: `
+                            <div class="inline-flex items-center justify-end gap-1">
+                                <span class="text-xs opacity-70">${symbol}</span>
+                                <input type="number" step="any" min="0" id="transportAmtInput" value="${escapeHtml(state.meta.transportAmount)}" placeholder="0.00" class="print-clean-input w-24 text-right px-2 py-1 text-xs font-semibold border border-slate-300 rounded-md text-slate-800 bg-white tabular-nums focus:outline-none focus:ring-1 focus:ring-indigo-400">
+                            </div>
+                        `,
+                        showActionCol,
+                        dataColCount
+                    });
+
+                    // Fitting Charges row
+                    footerHtml += buildFooterSummaryRow({
+                        rowClass: state.meta.fittingEnabled ? '' : 'opacity-60 print-hidden-row',
+                        leadingCell: `
+                            <td class="text-center no-print">
+                                <input type="checkbox" id="chkFitting" ${state.meta.fittingEnabled ? 'checked' : ''} class="w-4 h-4 rounded cursor-pointer accent-indigo-600">
+                            </td>
+                        `,
+                        labelHtml: `
+                            <div class="inline-flex flex-wrap items-center justify-end gap-2">
+                                <span class="font-semibold">Fitting Charges</span>
+                                <input type="text" id="fittingNoteInput" value="${escapeHtml(state.meta.fittingNote)}" placeholder="Note (optional)" class="print-clean-input w-36 px-2 py-1 text-xs border border-slate-300 rounded-md text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-indigo-400">
+                            </div>
+                        `,
+                        valueHtml: `
+                            <div class="inline-flex items-center justify-end gap-1">
+                                <span class="text-xs opacity-70">${symbol}</span>
+                                <input type="number" step="any" min="0" id="fittingAmtInput" value="${escapeHtml(state.meta.fittingAmount)}" placeholder="0.00" class="print-clean-input w-24 text-right px-2 py-1 text-xs font-semibold border border-slate-300 rounded-md text-slate-800 bg-white tabular-nums focus:outline-none focus:ring-1 focus:ring-indigo-400">
+                            </div>
+                        `,
+                        showActionCol,
+                        dataColCount
+                    });
+
+                    // GST / Tax row
+                    if (state.meta.taxEnabled) {
+                        footerHtml += buildFooterSummaryRow({
+                            labelHtml: `<span class="font-medium opacity-80">GST / Tax (${taxRate}%)</span>`,
+                            valueHtml: `<span id="taxAmountValue" class="font-semibold">${symbol} ${formatMoney(taxAmount)}</span>`,
+                            showActionCol,
+                            dataColCount
+                        });
+                    }
+
+                    // Grand Total row (toggleable)
+                    if (state.visibility.grandTotal !== false) {
+                        footerHtml += buildFooterSummaryRow({
+                            rowClass: 'q-grand-total',
+                            labelHtml: '<span class="font-bold uppercase tracking-wider">Grand Total</span>',
+                            valueHtml: `<span id="grandTotalValue" class="font-bold">${symbol} ${formatMoney(grandTotal)}</span>`,
+                            showActionCol,
+                            dataColCount
+                        });
+                    }
+
+                    // 18% GST Extra Note
+                    if (state.meta.gstExtraNote) {
+                        footerHtml += `
+                            <tr class="bg-amber-50/90">
+                                <td class="no-print"></td>
+                                <td colspan="${dataColCount}" class="text-right text-xs font-bold uppercase tracking-wider text-amber-800">
+                                    Note: ${taxRate}% GST Extra
+                                </td>
+                                ${showActionCol ? '<td class="no-print"></td>' : ''}
+                            </tr>
+                        `;
+                    }
+                }
+
+                tableFooter.innerHTML = footerHtml;
+
+                // Bind dynamic footer inputs
+                const chkTransport = document.getElementById('chkTransport');
+                const transportNoteInput = document.getElementById('transportNoteInput');
+                const transportAmtInput = document.getElementById('transportAmtInput');
+                const chkFitting = document.getElementById('chkFitting');
+                const fittingNoteInput = document.getElementById('fittingNoteInput');
+                const fittingAmtInput = document.getElementById('fittingAmtInput');
+
+                if (chkTransport) {
+                    chkTransport.addEventListener('change', () => {
+                        state.meta.transportEnabled = chkTransport.checked;
+                        saveState();
+                        renderTable();
+                    });
+                }
+                if (transportNoteInput) {
+                    transportNoteInput.addEventListener('input', () => {
+                        state.meta.transportNote = transportNoteInput.value;
+                        saveState();
+                    });
+                }
+                if (transportAmtInput) {
+                    transportAmtInput.addEventListener('input', () => {
+                        state.meta.transportAmount = transportAmtInput.value;
+                        saveState();
+                        updateTotalsLive();
+                    });
+                }
+                if (chkFitting) {
+                    chkFitting.addEventListener('change', () => {
+                        state.meta.fittingEnabled = chkFitting.checked;
+                        saveState();
+                        renderTable();
+                    });
+                }
+                if (fittingNoteInput) {
+                    fittingNoteInput.addEventListener('input', () => {
+                        state.meta.fittingNote = fittingNoteInput.value;
+                        saveState();
+                    });
+                }
+                if (fittingAmtInput) {
+                    fittingAmtInput.addEventListener('input', () => {
+                        state.meta.fittingAmount = fittingAmtInput.value;
+                        saveState();
+                        updateTotalsLive();
+                    });
+                }
+            }
+
+            function updateTotalsLive() {
+                const symbol = CURRENCY_SYMBOLS[state.meta.currency] || '₹';
+                const { taxAmount, grandTotal } = computeTotals();
+                const taxEl = document.getElementById('taxAmountValue');
+                const gtEl = document.getElementById('grandTotalValue');
+                if (taxEl) taxEl.textContent = `${symbol} ${formatMoney(taxAmount)}`;
+                if (gtEl) gtEl.textContent = `${symbol} ${formatMoney(grandTotal)}`;
+            }
+
+            // Clean HTML Table + Plain Text Clipboard Helper (with iFrame-safe execCommand fallback)
+            async function copyColorlessTable(htmlTable, plainTsv, successMsg) {
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        const item = new ClipboardItem({
+                            'text/html': new Blob([htmlTable], { type: 'text/html' }),
+                            'text/plain': new Blob([plainTsv], { type: 'text/plain' })
+                        });
+                        await navigator.clipboard.write([item]);
+                        showToast(successMsg);
+                        return;
+                    }
+                } catch (e) {
+                    // Fall through to execCommand rich copy
+                }
+
+                try {
+                    const container = document.createElement('div');
+                    container.style.position = 'fixed';
+                    container.style.left = '-9999px';
+                    container.style.top = '0';
+                    container.innerHTML = htmlTable;
+                    document.body.appendChild(container);
+
+                    const range = document.createRange();
+                    range.selectNodeContents(container);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                    const ok = document.execCommand('copy');
+                    sel.removeAllRanges();
+                    document.body.removeChild(container);
+                    if (ok) {
+                        showToast(successMsg);
+                        return;
+                    }
+                } catch (e) {
+                    // Fall through to plain textarea copy
+                }
+
+                copyPlainTextOnly(plainTsv, successMsg);
+            }
+
+            function copyPlainTextOnly(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(successMsg);
+            }
+
+            // Initialize inputs from saved state
+            metaCompanyEl.value = state.meta.company;
+            metaClientEl.value = state.meta.client;
+            metaQuoteNoEl.value = state.meta.quoteNo;
+            metaDateEl.value = state.meta.date;
+            metaCurrencyEl.value = state.meta.currency;
+            togglePrintHeaderEl.checked = state.meta.printHeader !== false;
+            toggleLetterheadEl.checked = !!state.meta.showLetterhead;
+            toggleGstinEl.checked = !!state.meta.showGstin;
+            toggleTaxEl.checked = !!state.meta.taxEnabled;
+            taxRateEl.value = state.meta.taxRate;
+            toggleGstExtraNoteEl.checked = !!state.meta.gstExtraNote;
+            syncVisibilityControls();
+
+            // Meta bindings
+            function bindMeta(el, key) {
+                el.addEventListener('input', () => {
+                    state.meta[key] = el.value;
+                    renderMeta();
+                    renderTable();
+                    saveState();
+                });
+            }
+            bindMeta(metaCompanyEl, 'company');
+            bindMeta(metaClientEl, 'client');
+            bindMeta(metaQuoteNoEl, 'quoteNo');
+            bindMeta(metaDateEl, 'date');
+            bindMeta(metaCurrencyEl, 'currency');
+
+            togglePrintHeaderEl.addEventListener('change', () => {
+                state.meta.printHeader = togglePrintHeaderEl.checked;
+                renderMeta();
+                saveState();
+            });
+            toggleLetterheadEl.addEventListener('change', () => {
+                state.meta.showLetterhead = toggleLetterheadEl.checked;
+                renderMeta();
+                saveState();
+            });
+            toggleGstinEl.addEventListener('change', () => {
+                state.meta.showGstin = toggleGstinEl.checked;
+                renderMeta();
+                saveState();
+            });
+
+            // Upload letterhead image
+            letterheadFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    state.meta.letterheadDataUrl = reader.result;
+                    state.meta.showLetterhead = true;
+                    toggleLetterheadEl.checked = true;
+                    renderMeta();
+                    saveState();
+                    showToast('Letterhead banner uploaded!');
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            btnRemoveBanner.addEventListener('click', () => {
+                state.meta.letterheadDataUrl = DEFAULT_LETTERHEAD_BANNER;
+                state.meta.showLetterhead = false;
+                toggleLetterheadEl.checked = false;
+                renderMeta();
+                saveState();
+                showToast('Banner hidden');
+            });
+
+            toggleTaxEl.addEventListener('change', () => {
+                state.meta.taxEnabled = toggleTaxEl.checked;
+                renderTable();
+                saveState();
+            });
+            taxRateEl.addEventListener('input', () => {
+                state.meta.taxRate = taxRateEl.value;
+                renderTable();
+                saveState();
+            });
+            toggleGstExtraNoteEl.addEventListener('change', () => {
+                state.meta.gstExtraNote = toggleGstExtraNoteEl.checked;
+                renderTable();
+                saveState();
+            });
+
+            // Column & Totals Visibility Toggle Bindings
+            document.querySelectorAll('[data-vis-col]').forEach(chk => {
+                chk.addEventListener('change', () => {
+                    state.visibility[chk.dataset.visCol] = chk.checked;
+                    saveState();
+                    renderTable();
+                });
+            });
+
+            toggleSubtotalEl.addEventListener('change', () => {
+                state.visibility.subtotal = toggleSubtotalEl.checked;
+                saveState();
+                renderTable();
+            });
+
+            toggleGrandTotalEl.addEventListener('change', () => {
+                state.visibility.grandTotal = toggleGrandTotalEl.checked;
+                saveState();
+                renderTable();
+            });
+
+            document.getElementById('btnResetVisibility').addEventListener('click', () => {
+                state.visibility = getDefaultVisibility();
+                syncVisibilityControls();
+                saveState();
+                renderTable();
+                showToast('All columns & totals shown');
+            });
+
+            // Theme buttons
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    applyTheme(btn.dataset.theme);
+                    saveState();
+                });
+            });
+
+            // Add / Update Item Form
+            itemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const desc = inputDesc.value.trim();
+                if (!desc) return;
+                const newItem = {
+                    desc,
+                    size: inputSize.value.trim(),
+                    qty: Number(inputQty.value) || 0,
+                    rate: Number(inputRate.value) || 0,
+                    include: true
+                };
+
+                if (editingIndex !== null) {
+                    newItem.include = state.items[editingIndex].include !== false;
+                    state.items[editingIndex] = newItem;
+                    editingIndex = null;
+                    formHeading.textContent = 'Add Quotation Item';
+                    btnCancelEdit.classList.add('hidden');
+                    showToast('Item updated');
+                } else {
+                    state.items.push(newItem);
+                    showToast('Item added');
+                }
+
+                itemForm.reset();
+                inputDesc.focus();
+                saveState();
+                renderTable();
+            });
+
+            btnCancelEdit.addEventListener('click', () => {
+                editingIndex = null;
+                itemForm.reset();
+                formHeading.textContent = 'Add Quotation Item';
+                btnCancelEdit.classList.add('hidden');
+            });
+
+            // Table Row Actions (Toggle, Edit, Delete)
+            tableBody.addEventListener('click', (e) => {
+                const el = e.target.closest('[data-action]');
+                if (!el) return;
+                const action = el.dataset.action;
+                const idx = Number(el.dataset.index);
+
+                if (action === 'toggle') {
+                    state.items[idx].include = el.checked;
+                    saveState();
+                    renderTable();
+                } else if (action === 'edit') {
+                    const item = state.items[idx];
+                    editingIndex = idx;
+                    inputDesc.value = item.desc;
+                    inputSize.value = item.size;
+                    inputQty.value = item.qty;
+                    inputRate.value = item.rate;
+                    formHeading.textContent = 'Edit Quotation Item';
+                    btnCancelEdit.classList.remove('hidden');
+                    inputDesc.focus();
+                } else if (action === 'delete') {
+                    state.items.splice(idx, 1);
+                    if (editingIndex === idx) {
+                        editingIndex = null;
+                        itemForm.reset();
+                        formHeading.textContent = 'Add Quotation Item';
+                        btnCancelEdit.classList.add('hidden');
+                    }
+                    saveState();
+                    renderTable();
+                    showToast('Item removed');
+                }
+            });
+
+            // =================================================================
+            // COPY TABLE — PURE TEXT & TABLE STRUCTURE ONLY (NO COLORS)
+            // =================================================================
+            document.getElementById('btnCopyTable').addEventListener('click', () => {
+                const visibleCols = getVisibleDataCols();
+                if (visibleCols.length === 0) {
+                    showToast('Enable at least one column to copy table.');
+                    return;
+                }
+
+                const symbol = CURRENCY_SYMBOLS[state.meta.currency] || '₹';
+                const { subtotal, transportAmt, fittingAmt, taxRate, taxAmount, grandTotal } = computeTotals();
+                const activeItems = state.items.filter(i => i.include !== false);
+                const colCount = visibleCols.length;
+
+                // Plain TSV rows for spreadsheets
+                const tsvRows = [visibleCols.map(c => c.label).join('\t')];
+
+                // Colorless table header HTML
+                const thCells = visibleCols.map(c =>
+                    `<th style="border:1px solid;padding:6px 8px;text-align:${c.align};font-weight:bold;">${escapeHtml(c.label)}</th>`
+                ).join('');
+
+                // Colorless table body HTML
+                let bodyRowsHtml = '';
+                activeItems.forEach((item, i) => {
+                    const sr = i + 1;
+                    const amt = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+                    const rowTsv = [];
+                    let rowTds = '';
+
+                    visibleCols.forEach(c => {
+                        let val = '';
+                        if (c.key === 'sr') val = String(sr);
+                        else if (c.key === 'desc') val = item.desc;
+                        else if (c.key === 'size') val = item.size || '-';
+                        else if (c.key === 'qty') val = String(item.qty);
+                        else if (c.key === 'rate') val = `${symbol} ${formatMoney(item.rate)}`;
+                        else if (c.key === 'amount') val = `${symbol} ${formatMoney(amt)}`;
+
+                        rowTsv.push(val);
+                        rowTds += `<td style="border:1px solid;padding:6px 8px;text-align:${c.align};">${escapeHtml(val)}</td>`;
+                    });
+
+                    tsvRows.push(rowTsv.join('\t'));
+                    bodyRowsHtml += `<tr>${rowTds}</tr>`;
+                });
+
+                // Helper for colorless footer rows
+                function makeCopyFooterRow(label, val, bold = false) {
+                    const weight = bold ? 'font-weight:bold;' : '';
+                    const pad = new Array(Math.max(colCount - 2, 0)).fill('');
+                    if (colCount === 1) {
+                        tsvRows.push(`${label}: ${val}`);
+                        return `<tr><td style="border:1px solid;padding:6px 8px;text-align:right;${weight}">${escapeHtml(label)}: ${escapeHtml(val)}</td></tr>`;
+                    }
+                    tsvRows.push([...pad, label, val].join('\t'));
+                    return `<tr><td colspan="${colCount - 1}" style="border:1px solid;padding:6px 8px;text-align:right;${weight}">${escapeHtml(label)}</td><td style="border:1px solid;padding:6px 8px;text-align:right;${weight}">${escapeHtml(val)}</td></tr>`;
+                }
+
+                let footRowsHtml = '';
+                if (state.visibility.subtotal !== false) {
+                    footRowsHtml += makeCopyFooterRow('Subtotal', `${symbol} ${formatMoney(subtotal)}`, false);
+                }
+                if (state.meta.transportEnabled) {
+                    const label = state.meta.transportNote ? `Transport Charges (${state.meta.transportNote})` : 'Transport Charges';
+                    footRowsHtml += makeCopyFooterRow(label, `${symbol} ${formatMoney(transportAmt)}`, false);
+                }
+                if (state.meta.fittingEnabled) {
+                    const label = state.meta.fittingNote ? `Fitting Charges (${state.meta.fittingNote})` : 'Fitting Charges';
+                    footRowsHtml += makeCopyFooterRow(label, `${symbol} ${formatMoney(fittingAmt)}`, false);
+                }
+                if (state.meta.taxEnabled) {
+                    footRowsHtml += makeCopyFooterRow(`GST / Tax (${taxRate}%)`, `${symbol} ${formatMoney(taxAmount)}`, false);
+                }
+                if (state.visibility.grandTotal !== false) {
+                    footRowsHtml += makeCopyFooterRow('Grand Total', `${symbol} ${formatMoney(grandTotal)}`, true);
+                }
+                if (state.meta.gstExtraNote) {
+                    tsvRows.push(`Note: ${taxRate}% GST Extra`);
+                    footRowsHtml += `<tr><td colspan="${colCount}" style="border:1px solid;padding:6px 8px;text-align:right;font-weight:bold;">Note: ${taxRate}% GST Extra</td></tr>`;
+                }
+
+                // Pure uncolored HTML table (strictly no colors/backgrounds/fonts)
+                const plainHtmlTable = `<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;">
+                    ${state.meta.showGstin ? `<caption><strong>GSTIN : 06CLYPS6433A1ZR</strong></caption>` : ''}
+                    <thead><tr>${thCells}</tr></thead>
+                    <tbody>${bodyRowsHtml}</tbody>
+                    ${footRowsHtml ? `<tfoot>${footRowsHtml}</tfoot>` : ''}
+                </table>`;
+
+                copyColorlessTable(plainHtmlTable, tsvRows.join('\n'), 'Plain table & text copied (no colors)!');
+            });
+
+            // Copy as Plain Text (WhatsApp)
+            document.getElementById('btnCopyText').addEventListener('click', () => {
+                const visibleCols = getVisibleDataCols();
+                const symbol = CURRENCY_SYMBOLS[state.meta.currency] || '₹';
+                const { subtotal, transportAmt, fittingAmt, taxRate, taxAmount, grandTotal } = computeTotals();
+                const lines = ['*QUOTATION*'];
+                if (state.meta.showGstin) lines.push('GSTIN : 06CLYPS6433A1ZR');
+                if (state.meta.company) lines.push(`From: ${state.meta.company}`);
+                if (state.meta.client) lines.push(`To: ${state.meta.client}`);
+                if (state.meta.quoteNo) lines.push(`Quote No.: ${state.meta.quoteNo}`);
+                if (state.meta.date) lines.push(`Date: ${state.meta.date}`);
+                lines.push('------------------------');
+
+                state.items.filter(i => i.include !== false).forEach((item, i) => {
+                    const amt = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+                    const parts = [];
+                    visibleCols.forEach(c => {
+                        if (c.key === 'sr') parts.push(`${i + 1}.`);
+                        else if (c.key === 'desc') parts.push(item.desc);
+                        else if (c.key === 'size' && item.size) parts.push(`(${item.size})`);
+                        else if (c.key === 'qty') parts.push(`Qty: ${item.qty}`);
+                        else if (c.key === 'rate') parts.push(`Rate: ${symbol}${formatMoney(item.rate)}`);
+                        else if (c.key === 'amount') parts.push(`Amt: ${symbol}${formatMoney(amt)}`);
+                    });
+                    if (parts.length) lines.push(parts.join(' | '));
+                });
+
+                lines.push('------------------------');
+                if (state.visibility.subtotal !== false) {
+                    lines.push(`Subtotal: ${symbol}${formatMoney(subtotal)}`);
+                }
+                if (state.meta.transportEnabled) {
+                    lines.push(`Transport Charges${state.meta.transportNote ? ` (${state.meta.transportNote})` : ''}: ${symbol}${formatMoney(transportAmt)}`);
+                }
+                if (state.meta.fittingEnabled) {
+                    lines.push(`Fitting Charges${state.meta.fittingNote ? ` (${state.meta.fittingNote})` : ''}: ${symbol}${formatMoney(fittingAmt)}`);
+                }
+                if (state.meta.taxEnabled) {
+                    lines.push(`GST/Tax (${taxRate}%): ${symbol}${formatMoney(taxAmount)}`);
+                }
+                if (state.visibility.grandTotal !== false) {
+                    lines.push(`*Grand Total: ${symbol}${formatMoney(grandTotal)}*`);
+                }
+                if (state.meta.gstExtraNote) {
+                    lines.push(`Note: ${taxRate}% GST Extra`);
+                }
+
+                copyPlainTextOnly(lines.join('\n'), 'Copied as text for WhatsApp!');
+            });
+
+            // Full-Page A4 Print / PDF
+            document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+            // Clear All
+            document.getElementById('btnClearAll').addEventListener('click', () => {
+                state = getDefaultState();
+                editingIndex = null;
+                metaCompanyEl.value = '';
+                metaClientEl.value = '';
+                metaQuoteNoEl.value = '';
+                metaDateEl.value = state.meta.date;
+                metaCurrencyEl.value = state.meta.currency;
+                togglePrintHeaderEl.checked = true;
+                toggleLetterheadEl.checked = true;
+                toggleGstinEl.checked = false;
+                toggleTaxEl.checked = false;
+                taxRateEl.value = 18;
+                toggleGstExtraNoteEl.checked = false;
+                syncVisibilityControls();
+                itemForm.reset();
+                formHeading.textContent = 'Add Quotation Item';
+                btnCancelEdit.classList.add('hidden');
+                saveState();
+                applyTheme(state.meta.theme);
+                renderMeta();
+                renderTable();
+                showToast('All data cleared');
+            });
+
+            // Initial Render
+            applyTheme(state.meta.theme);
+            renderMeta();
+            renderTable();
+        })();
+    </script>
+</body>
+</html>
